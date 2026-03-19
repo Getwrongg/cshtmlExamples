@@ -1,0 +1,44 @@
+﻿
+
+@model List<uidfghdfg8df98h.Models.Student>
+
+@{
+    ViewData["Title"] = "Demo 6 page";
+}
+
+<h1>Demo 6 - Form</h1>
+
+<form method="post">
+
+    <div>
+        <label class="form-label" >Student Name</label>
+        <input type="text" name="studentName" class="form-control" required/>
+    </div>
+
+    <div>
+        <label class="form-label">Course</label>
+        <input type="text" name="course" class="form-control" required/>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+
+</form>
+
+<p><a asp-action="Index">Back to Home</a></p>
+
+
+@if (Model != null && Model.Count > 0)
+{
+    <ul>
+        @foreach (var student in Model)
+        {
+            <li>@student.StudentName - @student.Course</li>
+        }
+    </ul>
+}
+else
+{
+    <p>No students submitted yet.</p>
+}
+
+
